@@ -2,29 +2,101 @@
 title: "Group work documentation"
 author: "Daniel Ayodele"
 date: "2026-12-11"
-output: html_document
+output:
+  pdf_document: default
+  html_document: default
 ---
 
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = TRUE)
 ```
 
-## R Markdown
+------------------------------------------------------------------------
 
-This is an R Markdown document. Markdown is a simple formatting syntax for authoring HTML, PDF, and MS Word documents. For more details on using R Markdown see <http://rmarkdown.rstudio.com>.
+[**TEAM PREPARATION**]{.underline}
 
-When you click the **Knit** button a document will be generated that includes both content as well as the output of any embedded R code chunks within the document. You can embed an R code chunk like this:
+Our team, named No_name consists of three members - Joseph Oloche Anthony (JOA), Daniel Ayodele (DA) and Samuel Niyomuremyi (SN).
 
-```{r cars}
-summary(cars)
-```
+JOA created the github repository (<https://github.com/j-oloche/No_name.git>) and DA and SN were added as collaborators. Everyone cloned the github repository on their respective R studio by creating a new project.
 
-## Including Plots
+Each team member was assigned to a major task along the workflow, with a timed plan for the project: JOA - Data cleaning SN - Data analysis DA - Documentation
 
-You can also embed plots, for example:
+Each team member then created an R markdown file for their respective task on the team's project, then they pushed/pulled the created file to/from the repository .
 
-```{r pressure, echo=FALSE}
-plot(pressure)
-```
+The team name and url of our public GitHub repository was posted on the ConRR forum on Moodle
+
+------------------------------------------------------------------------
+
+[**DATA ENTRY**]{.underline}
+
+Our team was assigned the classic pen and paper method for our data entry.
+
+We took down the observations on paper and created data frames for each block of observations (SN - block 1, JOA - block 2 & 3, DA - block 4). We shared the R code for the data entry from each member on Microsoft sharepoint, so that our JOA can take the data frames and start cleaning the data.
+
+------------------------------------------------------------------------
+
+[**DATA CLEANING**]{.underline}
+
+A. TEAM DATA 
+
+JOA went on to clean the TEAM DATA.
+
+The team agreed to:
+
+-Add new columns for Belief and Current Mental health Issues
+
+-Leave the duplicate ID (ZAM) in block 1 because they have different ages.
+
+-Leave the GD (for ZBJ gender in block 1) 
+
+-Standardise gender categories - Male, Female, GD, Prefer not to say and No response
+
+He then combined the four blocks into one dataset
+
+Finally, he exported the combined dataset into a .csv file that was shared on our Microsoft sharepoint file, which was later used for the data analysis.
+
+
+B. A.xlsx, B.xlsx, P.xlsx, SouthEast.xlsx DATA
+
+The documents were downloaded and read into R by SN who will conduct the data analysis. The team agreed to:
+
+-Not remove missing data
+
+
+A - #we have 8 missing values in SES5, smoker 9, gender 27 
+
+B - #Smoker 9, SES5 7, GENDER 19 
+
+P - #Smoker 7, SES5 2, GENDER 12 
+
+South East - #Smoker 77, SES5 45, GENDER 121 
+
+ 
+------------------------------------------------------------------------
+
+[**DATA ANALYSIS**]{.underline}
+
+The team agreed on the following:
+
+Outcome: mental health issues 
+
+Predictor: belief 
+
+Covariates: age, gender, physical health 
+
+
+RQ1: Conduct a binomial regression (hint: glm() function) to assess whether individuals with on-going health issues believe their condition will get worse while waiting for treatment.
+
+RQ2: Assess the prevalence of health issues in the cohort (adjusting for factors).
+
+RQ3: Assess how representative the sample is compared to the population.
+
+------------------------------------------------------------------------
+
+[**CONCLUSION**]{.underline}
+
+We were able to enter and clean the data given to us in the class with the ones provided on Moodle. However, we were constrained with time to do the actual analysis. 
+
+
 
 Note that the `echo = FALSE` parameter was added to the code chunk to prevent printing of the R code that generated the plot.
