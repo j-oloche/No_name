@@ -2,7 +2,9 @@
 title: "Loading and cleaning"
 author: "Oloche"
 date: "2026-12-11"
-output: html_document
+output:
+  pdf_document: default
+  html_document: default
 ---
 
 ```{r setup, include=FALSE}
@@ -11,25 +13,111 @@ knitr::opts_chunk$set(echo = TRUE)
 
 ## Cleaning
 ```{r}
+library(knitr)
+library(writexl)
+library(readr)
+library(lubridate)
+library(dplyr)
+library(here)
+library(knitr)
 
+block1 <- data.frame(ID=c("ZAM","ZAP","ZAH","ZAJ","ZBI","ZAV","ZAC","ZAI","ZAM","ZAB","ZAL","ZAQ","ZAO","ZEB","ZAD","ZBJ"), 
+                     Age=c(31,29,84,55,72,54,24,77,55,54,55,41,44,87,87,48),
+                     Gender=c("NR","NR","M","M","NR","NR","NR","NR","NR","NR","F","NR","NR","F","M","GD"),Physical_activity=c("No","No","No","No","No","No","No","No, Often","No","No","No","No","No","No","No","No"))
+
+block1
+
+block1$Belief <- "No"
+block1$MH_issue <- "No"
+
+block1
+
+block2 <- data.frame(
+  ID = c("ZAK", "ZBH", "ZBC", "ZAG", "ZBK", "ZAY"),
+  Age = c(30, 33, 44, 31, 34, 64),
+  Gender = c("NR", "NR", "NR", "NR", "M", "NR"),
+  Physical_activity = c("No", "No", "No", "No", "No", "No")
+)
+
+block2
+
+block2$Belief <- "No"
+block2$MH_issue <- "Yet to"
+
+block2
+
+
+block3 <- data.frame(
+  ID = c("ZBG", "ZAX", "ZAF", "ZAS", "ZBF", "ZAW", "ZAZ", "ZBD", "ZAU"),
+  Age = c(57, 78, 82, 43, 45, 45, 90, 44, 34),
+  Gender = c("M", "Prefer not to say", "No response", "NR",
+             "Prefer not to say", "NR", "M", "M", "NR"),
+  Physical_activity = c("No", "No", "No", "Yes, sometimes", 
+                        "Yes, often", "No", "No", "No", "No"))
+
+
+block3
+
+block3$Belief <- "Yes"
+block3$MH_issue <- "No"
+
+block3
+
+
+block4 <- data.frame(ID = c("ZBB", "ZAE", "ZAT", "ZAR", "ZBA"), 
+                     Age = c(42, NA, NA, 25, 50),
+                     Gender = c("Female", "NR", "NR", "M", "NR"), 
+                     Physical_activity = c("Yes, sometimes", "No", "No", "Yes, often", "Yes, sometimes")) 
+
+block4 
+
+block4$Belief <- "Yes"
+block4$MH_issue <- "Yes"
+
+block4
+
+# Combine the four blocks
+Cohort_combined <- bind_rows(
+  "Block 1" = block1,
+  "Block 2" = block2,
+  "Block 3" = block3,
+  "Block 4" = block4,
+  .id = "Block"
+)
+
+# Inspect the dataset
+str(Cohort_combined)
+summary(Cohort_combined)
+dim(Cohort_combined)
+names(Cohort_combined)
+
+# Clean the gender column
+Cohort_combined <- Cohort_combined %>%
+  mutate(
+    GenderCleaned = case_when(
+      Gender %in% c("NR", "No response") ~ "No response",
+      Gender == "Prefer not to say" ~ "Prefer not to say",
+      Gender == "GD" ~ "GD",
+      Gender %in% c("M", "Male") ~ "Male",
+      Gender %in% c("F", "Female") ~ "Female",
+      TRUE ~ Gender
+    )
+  )
+
+# Create a copy of the cleaned dataset
+Cohort_clean <- Cohort_combined
+
+# Check the cleaned gender column
+table(Cohort_clean$GenderCleaned)
+
+# Display the dataset
+knitr::kable(Cohort_clean)
+
+# Export the dataset
+write.csv(Cohort_clean,file = here("Cohort.csv"),row.names = FALSE)
 
 ```
-## R Markdown
 
-This is an R Markdown document. Markdown is a simple formatting syntax for authoring HTML, PDF, and MS Word documents. For more details on using R Markdown see <http://rmarkdown.rstudio.com>.
-
-When you click the **Knit** button a document will be generated that includes both content as well as the output of any embedded R code chunks within the document. You can embed an R code chunk like this:
-
-```{r cars}
-summary(cars)
-```
-
-## Including Plots
-
-You can also embed plots, for example:
-
-```{r pressure, echo=FALSE}
-plot(pressure)
-```
 
 Note that the `echo = FALSE` parameter was added to the code chunk to prevent printing of the R code that generated the plot.
+
