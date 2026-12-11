@@ -3,7 +3,6 @@ title: "Loading and cleaning"
 author: "Oloche"
 date: "2026-12-11"
 output:
-  pdf_document: default
   html_document: default
 ---
 
