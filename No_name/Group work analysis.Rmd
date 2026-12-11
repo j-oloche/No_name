@@ -9,5 +9,73 @@ output: html_document
 knitr::opts_chunk$set(echo = TRUE)
 ```
 
+```{r}
+install.packages("readxl",repos = "https://cran.r-project.org")
+library(readxl)
+A<-read_xlsx("~/Uni cambridge/Classes/R/GIThub/No_name/No_name/A.xlsx")
+B<-read_xlsx("~/Uni cambridge/Classes/R/GIThub/No_name/No_name/B.xlsx")
+P<-read_xlsx("~/Uni cambridge/Classes/R/GIThub/No_name/No_name/P.xlsx")
+SouthEast<-read_xlsx("~/Uni cambridge/Classes/R/GIThub/No_name/No_name/SouthEast.xlsx")
+
+#checking missing data
+str(A)
+colSums(A=="NA"|is.na(A)|A=="") #we have 8 missing values in SES5, smoker 9, gender 27. no missing value in predictor and outcome
+colSums(B=="NA"|is.na(B)|B=="") #Smoker 9, SES5 7, GENDER 19
+colSums(P=="NA"|is.na(P)|P=="") #Smoker 7, SES5 2, GENDER 12
+colSums(SouthEast=="NA"|is.na(SouthEast)|SouthEast=="") #Smoker 77, SES5 45, GENDER 121
+#all datasets don't have missing predictor and outcome variable
+
+#Structure of datasets
+#A
+xtabs(~Region,A)
+xtabs(~PH,A) # Y N
+xtabs(~MH,A) # Y N
+xtabs(~Smoker,A) #Current, N, Y
+xtabs(~Belief,A) #N,Y
+xtabs(~SES5,A) #L1,L2,L3,L4,L5
+xtabs(~Gender,A) # F, GD,M,PNTS
+
+#B
+xtabs(~Region,B) #B
+xtabs(~PH,B) # Y N
+xtabs(~MH,B) # Y N
+xtabs(~Smoker,B) #Current, N, Y
+xtabs(~Belief,B) #N,Y
+xtabs(~SES5,B) #L1,L2,L3,L4,L5
+xtabs(~Gender,B) # F, GD,M,PNTS
+
+# P
+xtabs(~Region,P) #P
+xtabs(~PH,P) # Y N
+xtabs(~MH,P) # Y N
+xtabs(~Smoker,P) #Current, N, Y
+xtabs(~Belief,P) #N,Y
+xtabs(~SES5,P) #L1,L2,L3,L4,L5
+xtabs(~Gender,P) # F,M,PNTS #no GD
+
+#SouthEast
+str(SouthEast)
+xtabs(~Region,SouthEast) # many regions C  E  G  H  K  P  Q
+xtabs(~Phusical,SouthEast) # Y N 
+xtabs(~Mental,SouthEast) # Y N
+xtabs(~Smoker,SouthEast) #Current, N, Y
+xtabs(~Belief,SouthEast) #N,Y
+xtabs(~SES5,SouthEast) #L1,L2,L3,L4,L5
+xtabs(~Gender,SouthEast) # F,GD,M,PNTS
+#PH column was called phusical, then we need to change it to PH, MH Mental to MH
+
+SouthEast$Mental<-"MH"
+colnames(SouthEast)[colnames(SouthEast)=="Mental"]<-"MH"
+colnames(SouthEast)[colnames(SouthEast)=="Phusical"]<-"PH"
+
+#changing current smoke as yes
+SouthEast$Smoker[SouthEast$Smoker=="Current"]<-"Y"
+xtabs(~Smoker,SouthEast)
+
+Cohort<-read.csv("~/Uni cambridge/Classes/R/GIThub/No_name/No_name/cohort.csv")
+
+# 
+```
+
 
 Note that the `echo = FALSE` parameter was added to the code chunk to prevent printing of the R code that generated the plot.
